@@ -1,0 +1,62 @@
+[
+  {
+    "id": "student",
+    "name": "Kuba",
+    "role": "Student",
+    "orderTemplates": [
+      "Cześć! Poproszę {drink}{decaf} na miejscu.",
+      "Dzień dobry! Dla mnie dzisiaj {drink}{decaf}, poproszę.",
+      "Hej! Mam chwilę przed zajęciami — poproszę {drink}{decaf}."
+    ],
+    "reactions": {
+      "perfect": "Idealnie, dokładnie tak jak lubię! Wielkie dzięki!",
+      "good": "Bardzo smaczne, prawie wszystko w punkt. Dziękuję!",
+      "mistake": "Hmm, chyba zwykle podajecie to troszkę inaczej, ale dziękuję za starania!"
+    }
+  },
+  {
+    "id": "designer",
+    "name": "Zosia",
+    "role": "Projektantka w okularach",
+    "orderTemplates": [
+      "Dzień dobry! Czy mogę prosić o {drink}{decaf}?",
+      "Cześć, usiądę z laptopem pod oknem — poproszę {drink}{decaf}.",
+      "Miłego dnia! Zamówię dziś {drink}{decaf}."
+    ],
+    "reactions": {
+      "perfect": "Przepięknie podane i smakuje wybornie! Widać dbałość o każdy detal.",
+      "good": "Smakuje dobrze, choć jeden drobiazg przy podaniu uciekł. Dzięki!",
+      "mistake": "Ojej, mam wrażenie, że proporcje lub podanie odbiegają od karty."
+    }
+  },
+  {
+    "id": "office_worker",
+    "name": "Marek",
+    "role": "Zaspany pracownik biurowy",
+    "orderTemplates": [
+      "Dzień dobry... ciężki poranek. Ratujcie: poproszę {drink}{decaf}.",
+      "Cześć! Zanim zacznę spotkania, poproszę {drink}{decaf}.",
+      "Dobry! Poproszę {drink}{decaf}, bardzo mi się dzisiaj przyda."
+    ],
+    "reactions": {
+      "perfect": "Od razu lepiej! Perfekcyjnie przygotowane, stawiacie na nogi!",
+      "good": "Dziękuję, całkiem niezłe! Prawie wszystko się zgadza.",
+      "mistake": "Chyba jeszcze oboje się budzimy — coś tu wyszło inaczej niż w przepisie."
+    }
+  },
+  {
+    "id": "beret_lady",
+    "name": "Pani Halina",
+    "role": "Dama w berecie",
+    "orderTemplates": [
+      "Dzień dobry kochani, poproszę dla mnie {drink}{decaf}.",
+      "Jak tu u was przytulnie! Poproszę serdecznie {drink}{decaf}.",
+      "Dzień dobry! Z przyjemnością zamówię {drink}{decaf}."
+    ],
+    "reactions": {
+      "perfect": "Cudownie! Prawdziwa kawiarniana klasa, wszystko dopięte na ostatni guzik.",
+      "good": "Bardzo miło i smacznie, choć drobny szczegół różni się od zwyczaju.",
+      "mistake": "Serdecznie dziękuję, ale warto jeszcze zerknąć do receptury przed egzaminem."
+    }
+  }
+]

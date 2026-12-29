@@ -1,0 +1,1335 @@
+{
+  "meta": {
+    "source": "Demo Menu Barowe — Baza Szkoleniowa (wersja pokazowa)",
+    "defaultLocation": "lokal_a",
+    "locations": [
+      { "id": "lokal_a", "label": "Lokal A" },
+      { "id": "lokal_b", "label": "Lokal B" }
+    ]
+  },
+  "globalRules": [
+    {
+      "id": "decaf_espresso",
+      "appliesToCategories": ["kawa_czarne", "kawa_mleczne"],
+      "title": "Espresso bezkofeinowe",
+      "requireExtractionCheck": ["czas", "uzysk", "smak"],
+      "extraChargePln": 4,
+      "manualLines": [
+        "Ważne! Espresso bezkofeinowe przygotowujemy ZAWSZE sprawdzając ekstrakcję - Sprawdzamy przed wydaniem (czas, uzysk, smak), a przy zamawianiu doliczamy 4 zł"
+      ]
+    },
+    {
+      "id": "alternatywy_calibration",
+      "appliesToCategories": ["alternatywy"],
+      "title": "Metody wyjściowe alternatyw",
+      "manualLines": [
+        "Każde ziarno wymaga indywidualnej kalibracji. To są metody wyjściowe — każdą kawę próbujemy i zapisujemy ewentualne zmiany mielenia, temperatury oraz gramatury w dzienniku kalibracji."
+      ]
+    },
+    {
+      "id": "herbaty_speciality_rules",
+      "appliesToCategories": ["herbaty_speciality"],
+      "title": "Zasady parzenia HERBATY SPECIALITY",
+      "manualLines": [
+        "parzymy 4 g herbaty w szklanym dzbanku pilnując czasu i temperatury! (ważne, bo zielona herbata parzona za długo lub w zbyt wysokiej temperaturze będzie gorzka)",
+        "Uwaga: inne przygotowanie w Lokalu A i w Lokalu B (ze względu na inne naczynia)"
+      ]
+    }
+  ],
+  "categories": [
+    { "id": "kawa_czarne", "name": "KAWA — CZARNE KLASYCZNE" },
+    { "id": "kawa_mleczne", "name": "KAWA — MLECZNE" },
+    { "id": "alternatywy", "name": "ALTERNATYWY (kawy)" },
+    { "id": "gorace_napoje", "name": "GORĄCE NAPOJE" },
+    { "id": "herbaty_speciality", "name": "HERBATY SPECIALITY" },
+    { "id": "napoje_zimne", "name": "NAPOJE ZIMNE" },
+    { "id": "koktajle_alko", "name": "KOKTAJLE ALKOHOLOWE" },
+    { "id": "koktajle_bezalko", "name": "KOKTAJLE BEZALKOHOLOWE" },
+    { "id": "sezonowe", "name": "SEZONOWE" }
+  ],
+  "recipes": [
+    {
+      "id": "espresso_pojedyncze",
+      "name": "espresso pojedyncze",
+      "category": "kawa_czarne",
+      "supportsDecaf": true,
+      "stations": ["vessel", "espresso", "serving"],
+      "preparation": {
+        "espressoShots": 1
+      },
+      "serving": {
+        "acceptedVariants": [
+          {
+            "vesselId": "malutka_filizanka",
+            "vesselLabel": "malutka filiżanka",
+            "base": "mały talerzyk, całość stawiamy na szklance z wodą",
+            "waterGlass": true,
+            "sugar": { "optional": true, "brown": 1, "white": 0 },
+            "spoon": "malutka łyżeczka"
+          },
+          {
+            "vesselId": "mala_czarka_ekspres",
+            "vesselLabel": "mała czarka z ekspresu",
+            "base": "podłużna deseczka (z małą czarką z ekspresu i szklanką wody)",
+            "waterGlass": true,
+            "sugar": { "optional": true, "brown": 1, "white": 0 },
+            "spoon": "malutka łyżeczka (opcjonalnie)"
+          }
+        ]
+      },
+      "manualLines": [
+        "espresso pojedyncze - w malutkiej filiżance na małym talerzyku + ewentualnie 1 brązowy cukier i malutka łyżeczka, całość stawiamy na szklance z wodą/ mała czarka z ekspresu i szklanka wody, całość na podłużnej deseczce"
+      ]
+    },
+    {
+      "id": "espresso_doppio",
+      "name": "espresso doppio",
+      "category": "kawa_czarne",
+      "supportsDecaf": true,
+      "stations": ["vessel", "espresso", "serving"],
+      "preparation": {
+        "espressoShots": 2
+      },
+      "serving": {
+        "acceptedVariants": [
+          {
+            "vesselId": "malutka_filizanka",
+            "vesselLabel": "malutka filiżanka",
+            "base": "mały talerzyk, całość stawiamy na szklance z wodą",
+            "waterGlass": true,
+            "sugar": { "optional": true, "brown": 1, "white": 0 },
+            "spoon": "malutka łyżeczka"
+          },
+          {
+            "vesselId": "mala_czarka_ekspres",
+            "vesselLabel": "mała czarka z ekspresu",
+            "base": "podłużna deseczka (z małą czarką z ekspresu i szklanką wody)",
+            "waterGlass": true,
+            "sugar": { "optional": true, "brown": 1, "white": 0 },
+            "spoon": "malutka łyżeczka (opcjonalnie)"
+          }
+        ]
+      },
+      "manualLines": [
+        "espresso doppio w malutkiej filiżance na małym talerzyku + ewentualnie 1 brązowy cukier i malutka łyżeczka, całość stawiamy na szklance z wodą/ mała czarka z ekspresu i szklanka wody, całość na podłużnej deseczce"
+      ]
+    },
+    {
+      "id": "americano",
+      "name": "americano",
+      "category": "kawa_czarne",
+      "supportsDecaf": true,
+      "stations": ["vessel", "espresso", "kettle", "serving"],
+      "preparation": {
+        "espressoShots": 2,
+        "waterTempC": 80,
+        "targetTotalVolumeMl": 150
+      },
+      "serving": {
+        "vesselId": "szklana_filizanka",
+        "vesselLabel": "szklana filiżanka",
+        "base": "talerzyk szklany",
+        "sugar": { "white": 1, "brown": 1 },
+        "spoon": "łyżeczka średnia"
+      },
+      "manualLines": [
+        "americano (podwójne espresso, dolewamy wodę 80st do 150ml całość) - w szklanej filiżance + talerzyk szklany + cukier 1 biały i 1 brązowy + łyżeczka średnia"
+      ]
+    },
+    {
+      "id": "duze_americano",
+      "name": "duże americano (jeśli ktoś chce)",
+      "category": "kawa_czarne",
+      "supportsDecaf": true,
+      "extraChargePln": 4,
+      "stations": ["vessel", "espresso", "kettle", "serving"],
+      "preparation": {
+        "espressoShots": 3,
+        "waterTempC": 80
+      },
+      "serving": {
+        "vesselId": "kolorowa_filizanka",
+        "vesselLabel": "kolorowa filiżanka",
+        "base": "talerzyk do kolorowej filiżanki",
+        "sugar": { "white": 1, "brown": 1 },
+        "spoon": "łyżeczka średnia"
+      },
+      "manualLines": [
+        "standardowo nie mamy dużego americano, ale jeśli ktoś chce to robimy w kolorowej filiżance na potrójnym espresso (doliczamy wtedy dodatek do kawy 4 zł)"
+      ]
+    },
+    {
+      "id": "espresso_macchiato",
+      "name": "espresso macchiato",
+      "category": "kawa_mleczne",
+      "supportsDecaf": true,
+      "stations": ["vessel", "espresso", "milk", "serving"],
+      "preparation": {
+        "espressoShots": 1,
+        "milk": "spienione mleko"
+      },
+      "serving": {
+        "vesselId": "malutka_filizanka",
+        "vesselLabel": "malutka filiżanka",
+        "base": "mały talerzyk",
+        "sugar": { "white": 0, "brown": 1 },
+        "spoon": "malutka łyżeczka"
+      },
+      "manualLines": [
+        "espresso macchiato w malutkiej filiżance na małym talerzyku + 1 brązowy cukier i malutka łyżeczka"
+      ]
+    },
+    {
+      "id": "cappuccino_male",
+      "name": "cappuccino małe",
+      "category": "kawa_mleczne",
+      "supportsDecaf": true,
+      "stations": ["vessel", "espresso", "milk", "serving"],
+      "preparation": {
+        "espressoShots": 1,
+        "milk": "spienione mleko (cappuccino)"
+      },
+      "serving": {
+        "vesselId": "szklana_filizanka",
+        "vesselLabel": "szklana filiżanka",
+        "base": "talerzyk szklany",
+        "sugar": { "white": 1, "brown": 1 },
+        "spoon": "łyżeczka średnia"
+      },
+      "manualLines": [
+        "cappuccino",
+        "małe (na pojedynczym espresso) szklanej filiżance + talerzyk szklany + cukier 1 biały i 1 brązowy + łyżeczka średnia"
+      ]
+    },
+    {
+      "id": "cappuccino_duze",
+      "name": "cappuccino duże",
+      "category": "kawa_mleczne",
+      "supportsDecaf": true,
+      "stations": ["vessel", "espresso", "milk", "serving"],
+      "preparation": {
+        "espressoShots": 2,
+        "milk": "spienione mleko (cappuccino)"
+      },
+      "serving": {
+        "vesselId": "kolorowa_filizanka",
+        "vesselLabel": "kolorowa filiżanka",
+        "base": "kolorowy talerzyk (kolor filiżanki i talerzyka ten sam)",
+        "matchSaucerColor": true,
+        "sugar": { "white": 1, "brown": 1 },
+        "spoon": "łyżeczka średnia"
+      },
+      "manualLines": [
+        "cappuccino",
+        "duże (na podwójnym espresso) w kolorowej filiżance (kolor filiżanki i talerzyka ten sam) + cukier 1 biały i 1 brązowy + łyżeczka średnia"
+      ]
+    },
+    {
+      "id": "flat_white",
+      "name": "flat white",
+      "category": "kawa_mleczne",
+      "supportsDecaf": true,
+      "stations": ["vessel", "espresso", "milk", "serving"],
+      "preparation": {
+        "espressoShots": 2,
+        "milk": "spienione mleko (flat white)"
+      },
+      "serving": {
+        "vesselId": "szklana_filizanka",
+        "vesselLabel": "szklana filiżanka",
+        "base": "talerzyk szklany",
+        "sugar": { "white": 1, "brown": 1 },
+        "spoon": "łyżeczka średnia"
+      },
+      "manualLines": [
+        "flat white (podwójne espresso) w szklanej filiżance + talerzyk szklany + cukier 1 biały i 1 brązowy + łyżeczka średnia"
+      ]
+    },
+    {
+      "id": "latte",
+      "name": "latte",
+      "category": "kawa_mleczne",
+      "supportsDecaf": true,
+      "stations": ["vessel", "espresso", "milk", "serving"],
+      "preparation": {
+        "espressoShots": 1,
+        "milk": "spienione mleko (latte)"
+      },
+      "serving": {
+        "vesselId": "duza_szklanka",
+        "vesselLabel": "duża szklanka",
+        "base": "talerzyk szklany",
+        "sugar": { "white": 1, "brown": 1 },
+        "spoon": "łyżeczka długa"
+      },
+      "manualLines": [
+        "latte w dużej szklance + talerzyk szklany + cukier 1 biały i 1 brązowy + łyżeczka długa"
+      ]
+    },
+    {
+      "id": "latte_solony_karmel",
+      "name": "latte z solonym karmelem",
+      "category": "kawa_mleczne",
+      "supportsDecaf": true,
+      "stations": ["vessel", "espresso", "milk", "serving"],
+      "preparation": {
+        "espressoShots": 1,
+        "milk": "spienione mleko",
+        "ingredients": ["solony karmel"]
+      },
+      "serving": {
+        "vesselId": "kubek_dobra_ta_kawa",
+        "vesselLabel": "biały kubek ceramiczny",
+        "base": "okrągła drewniana podkładka",
+        "sugar": null,
+        "spoon": null
+      },
+      "manualLines": [
+        "latte z solonym karmelem w białym kubku ceramicznym (podajemy na okrągłej drewnianej podkładce bez cukru i łyżeczki)"
+      ]
+    },
+    {
+      "id": "iced_latte",
+      "name": "iced latte",
+      "category": "kawa_mleczne",
+      "supportsDecaf": true,
+      "stations": ["vessel", "espresso", "mixer", "serving"],
+      "preparation": {
+        "ice": true,
+        "milk": "mleko",
+        "espressoShots": 1
+      },
+      "serving": {
+        "acceptedVesselIds": ["kubek_dobra_ta_kawa", "kubek_brazowy_bez_ucha"],
+        "vesselLabel": "biały kubek ceramiczny / brązowy bez ucha",
+        "straw": "rurka",
+        "garnish": ["płatki róży"],
+        "sugar": null,
+        "spoon": null
+      },
+      "manualLines": [
+        "iced latte w białym kubku ceramicznym / brązowym bez ucha (podajemy na lodzie i z rurką, mleko, 1 espresso, dekorujemy płatkami róży)"
+      ]
+    },
+    {
+      "id": "iced_latte_solony_karmel",
+      "name": "iced latte z solonym karmelem",
+      "category": "kawa_mleczne",
+      "supportsDecaf": true,
+      "stations": ["vessel", "espresso", "mixer", "serving"],
+      "preparation": {
+        "ice": true,
+        "milk": "mleko",
+        "espressoShots": 1,
+        "ingredients": ["solony karmel"]
+      },
+      "serving": {
+        "acceptedVesselIds": ["kubek_dobra_ta_kawa", "kubek_brazowy_bez_ucha"],
+        "vesselLabel": "biały kubek ceramiczny / brązowy bez ucha",
+        "straw": "rurka",
+        "garnish": ["solony karmel"],
+        "sugar": null,
+        "spoon": null
+      },
+      "manualLines": [
+        "iced latte z solonym karmelem - w białym kubku ceramicznym / brązowym bez ucha (podajemy na lodzie i z rurką, mleko, 1 espresso, dekorujemy solonym karmelem)"
+      ]
+    },
+    {
+      "id": "tonic_espresso",
+      "name": "tonic espresso",
+      "category": "kawa_mleczne",
+      "supportsDecaf": true,
+      "stations": ["vessel", "espresso", "mixer", "serving"],
+      "preparation": {
+        "iceCubes": { "min": 4, "max": 5 },
+        "ingredients": [
+          { "item": "cząstki limonki", "amount": 2, "unit": "szt." },
+          { "item": "tonik", "amount": "do pełna" }
+        ],
+        "espressoShots": 1
+      },
+      "serving": {
+        "acceptedVesselIds": ["szklanka_ryflowana_przezroczysta", "szklanka_niska_szeroka"],
+        "vesselLabel": "ryflowana przezroczysta szklanka / niska, szeroka szklanka",
+        "straw": "rurka",
+        "sugar": null,
+        "spoon": null
+      },
+      "manualLines": [
+        "tonic espresso (2 cząstki limonki, tonik, 1 espresso) - w ryflowanej przezroczystej szklance, lód (4-5 kostek)/ niskiej, szerokiej szklance, rurka"
+      ]
+    },
+    {
+      "id": "mocha",
+      "name": "mocha",
+      "category": "kawa_mleczne",
+      "supportsDecaf": true,
+      "stations": ["vessel", "espresso", "milk", "serving"],
+      "preparation": {
+        "ingredients": [
+          { "item": "deserowa czekolada", "amount": 1, "unit": "miarka" }
+        ],
+        "milk": "mleko",
+        "espressoShots": 1
+      },
+      "serving": {
+        "acceptedVesselIds": ["kubek_dobra_ta_kawa", "kubek_brazowy_bez_ucha"],
+        "vesselLabel": "biały kubek ceramiczny / brązowy bez ucha",
+        "base": "okrągła drewniana podkładka",
+        "sugar": null,
+        "spoon": null
+      },
+      "manualLines": [
+        "mocha (1 miarka deserowej czekolady + mleko + 1 espresso) w białym kubku ceramicznym / brązowym bez ucha (podajemy na okrągłej drewnianej podkładce bez cukru i łyżeczki)"
+      ]
+    },
+    {
+      "id": "cascara",
+      "name": "cascara",
+      "category": "kawa_mleczne",
+      "stations": ["vessel", "kettle", "serving"],
+      "preparation": {
+        "brewer": "frenchpress",
+        "doseG": 16.5,
+        "waterTempC": 100,
+        "waterLabel": "wrzątek"
+      },
+      "serving": {
+        "vesselId": "szklana_filizanka",
+        "vesselLabel": "frenchpress + filiżanka szklana",
+        "sugar": null,
+        "spoon": null
+      },
+      "manualLines": [
+        "cascara (16,5g cascary wsypujemy we frenchpress, zalewamy wrzątkiem) podajemy z filiżanką szklaną bez cukrów i łyżeczki"
+      ]
+    },
+    {
+      "id": "wietnamka",
+      "name": "wietnamka",
+      "category": "kawa_mleczne",
+      "stations": ["vessel", "kettle", "serving", "dialogue"],
+      "preparation": {
+        "brewer": "phin (zaparzacz)",
+        "ingredients": [
+          { "item": "mleko skondensowane", "amount": 45, "unit": "g", "approx": true },
+          { "item": "kawa do wietnamki", "amount": 16, "unit": "g", "note": "dwie miarki kawy do wietnamki (ok 16 g)" }
+        ],
+        "pours": [
+          { "waterG": 30, "action": "zalewamy 30g wody, czekamy aż zacznie kapać" },
+          { "waterLabel": "do pełna", "action": "dolewamy do pełna" }
+        ]
+      },
+      "serving": {
+        "vesselId": "niska_szklanka",
+        "vesselLabel": "niska szklanka + phin (zaparzacz)",
+        "base": "szklany talerzyk",
+        "spoon": "łyżeczka",
+        "sugar": null
+      },
+      "guestDialogue": {
+        "required": true,
+        "question": "Pytamy czy ktoś będzie pił pierwszy raz",
+        "ifFirstTime": "Tłumaczymy, że jak przestanie kapać (lub jak sprawdzą pod przykryciem, że woda zleciała) to zdejmują cały zaparzacz i mieszają z mlekiem skondensowanym",
+        "ifNotFirstTime": "Jeśli nie to nic nie mówimy"
+      },
+      "manualLines": [
+        "wietnamka - w niskiej szklance - ok 45 g mleka skondensowanego, na to phin (zaparzacz) dwie miarki kawy do wietnamki (ok 16 g), zalewamy 30g wody, czekamy aż zacznie kapać i dolewamy do pełna podajemy na szklanym talerzyku z łyżeczką",
+        "UWAGA! ważne! zanosimy do stolika i pytamy czy ktoś będzie pił pierwszy raz jeśli nie to nic nie mówimy, a jeśli pierwszy raz to tłumaczymy że jak przestanie kapać (lub jak sprawdzą pod przykryciem, że woda zleciała) to zdejmują cały zaparzacz i mieszają z mlekiem skondensowanym"
+      ]
+    },
+    {
+      "id": "aeropress",
+      "name": "AEROPRESS",
+      "category": "alternatywy",
+      "stations": ["grinder", "kettle_scale", "serving"],
+      "preparation": {
+        "brewer": "AeroPress",
+        "grind": { "comandante": 28, "ek": 11 },
+        "coffeeG": 12,
+        "pours": [
+          { "targetG": 50, "stir": true },
+          { "targetG": 200, "stir": false }
+        ],
+        "pressTimeSec": 15
+      },
+      "manualLines": [
+        "AEROPRESS",
+        "mielenie Comandante: 28 | mielenie EK: 11",
+        "kawa: 12g",
+        "zalania: 50g (zamieszać) -> 200g",
+        "PRZECISNĄĆ W 15 sek."
+      ]
+    },
+    {
+      "id": "chemex",
+      "name": "CHEMEX",
+      "category": "alternatywy",
+      "stations": ["grinder", "kettle_scale", "serving"],
+      "preparation": {
+        "brewer": "Chemex",
+        "grind": { "comandante": 34, "ek": 15 },
+        "coffeeG": 27.5,
+        "pours": [
+          { "targetG": 60, "stir": true },
+          { "targetG": 120, "stir": false },
+          { "targetG": 200, "stir": false },
+          { "targetG": 300, "stir": false },
+          { "targetG": 400, "stir": false },
+          { "targetG": 500, "stir": false }
+        ]
+      },
+      "manualLines": [
+        "CHEMEX",
+        "mielenie Comandante: 34 | mielenie EK: 15",
+        "kawa: 27,5g",
+        "zalania: 60g (zamieszać) -> 120g -> 200g -> 300g -> 400g -> 500g"
+      ]
+    },
+    {
+      "id": "moccamaster",
+      "name": "MOCCAMASTER",
+      "category": "alternatywy",
+      "stations": ["grinder", "kettle_scale", "serving"],
+      "preparation": {
+        "brewer": "Moccamaster",
+        "grind": { "comandante": 24, "ek": 10.5 },
+        "batchOptions": [
+          { "label": "1 litr", "coffeeG": 55, "waterMl": 1000 },
+          { "label": "0,5 litra", "coffeeG": 27.5, "waterMl": 500 }
+        ],
+        "stirAfterMl": 100
+      },
+      "manualLines": [
+        "MOCCAMASTER",
+        "mielenie Comandante: 24 | mielenie: 10,5",
+        "kawa: 55g | woda: 1 litr",
+        "lub: kawa: 27,5g | woda: 0,5 litra",
+        "(w obu przypadkach zamieszać po przelaniu około 100ml wody)"
+      ]
+    },
+    {
+      "id": "drip_200",
+      "name": "DRIP 200",
+      "category": "alternatywy",
+      "stations": ["grinder", "kettle_scale", "serving"],
+      "preparation": {
+        "brewer": "Drip",
+        "grind": { "comandante": 28, "ek": 12 },
+        "coffeeG": 11,
+        "pours": [
+          { "targetG": 50, "stir": true },
+          { "targetG": 120, "stir": false },
+          { "targetG": 200, "stir": false }
+        ]
+      },
+      "manualLines": [
+        "DRIP 200",
+        "mielenie Comandante: 28 | mielenie EK: 12",
+        "kawa: 11g",
+        "zalania: 50g (zamieszać) -> 120g -> 200g"
+      ]
+    },
+    {
+      "id": "drip_300",
+      "name": "DRIP 300",
+      "category": "alternatywy",
+      "stations": ["grinder", "kettle_scale", "serving"],
+      "preparation": {
+        "brewer": "Drip",
+        "grind": { "comandante": 28, "ek": 12.2 },
+        "coffeeG": 16.5,
+        "pours": [
+          { "targetG": 50, "stir": true },
+          { "targetG": 120, "stir": false },
+          { "targetG": 200, "stir": false },
+          { "targetG": 300, "stir": false }
+        ]
+      },
+      "manualLines": [
+        "DRIP 300",
+        "mielenie Comandante: 28 | mielenie EK: 12,2",
+        "kawa: 16,5g",
+        "zalania: 50g (zamieszać) -> 120g -> 200g -> 300g"
+      ]
+    },
+    {
+      "id": "drip_400",
+      "name": "DRIP 400",
+      "category": "alternatywy",
+      "stations": ["grinder", "kettle_scale", "serving"],
+      "preparation": {
+        "brewer": "Drip",
+        "grind": { "comandante": 29, "ek": 12.4 },
+        "coffeeG": 22,
+        "pours": [
+          { "targetG": 50, "stir": true },
+          { "targetG": 120, "stir": false },
+          { "targetG": 200, "stir": false },
+          { "targetG": 300, "stir": false },
+          { "targetG": 400, "stir": false }
+        ]
+      },
+      "manualLines": [
+        "DRIP 400",
+        "mielenie Comandante: 29 | mielenie EK: 12,4",
+        "kawa: 22g",
+        "zalania: 50g (zamieszać) -> 120g -> 200g -> 300g -> 400g"
+      ]
+    },
+    {
+      "id": "matcha_latte",
+      "name": "MATCHA LATTE",
+      "category": "gorace_napoje",
+      "stations": ["vessel", "kettle_scale", "milk", "serving"],
+      "preparation": {
+        "bowl": "matchawan",
+        "whisk": "chasan (miotełka)",
+        "powderItem": "matcha",
+        "powderG": 2,
+        "waterG": 50,
+        "waterTempRangeC": [70, 80],
+        "milkType": "OWSIANE mleko",
+        "technique": "Mieszamy chasanem (miotełką) do pozbycia się grudek; spieniamy OWSIANE mleko i wlewamy (latte art)"
+      },
+      "serving": {
+        "base": "okrągła, drewniana podkładka"
+      },
+      "manualLines": [
+        "MATCHA LATTE",
+        "W matchawan odmierzamy 2g matchy",
+        "Zalewamy 50g wody (70-80st)",
+        "Mieszamy chasanem (miotełką) do pozbycia się grudek",
+        "Spieniamy OWSIANE mleko i wlewamy do matchy (latte art)",
+        "Podajemy na okrągłej, drewnianej podkładce"
+      ]
+    },
+    {
+      "id": "hoijcha_latte",
+      "name": "HOIJCHA LATTE",
+      "category": "gorace_napoje",
+      "stations": ["vessel", "kettle_scale", "milk", "serving"],
+      "preparation": {
+        "bowl": "matchawan",
+        "whisk": "chasan (miotełka)",
+        "powderItem": "hoijcha",
+        "powderG": 2,
+        "waterG": 50,
+        "waterTempRangeC": [70, 80],
+        "milkType": "OWSIANE mleko",
+        "technique": "Mieszamy chasanem (miotełką) do pozbycia się grudek; spieniamy OWSIANE mleko i wlewamy do hoichii (latte art)"
+      },
+      "serving": {
+        "base": "okrągła, drewniana podkładka"
+      },
+      "manualLines": [
+        "HOIJCHA LATTE",
+        "W matchawan odmierzamy 2g hoijchii",
+        "Zalewamy 50g wody (70-80st)",
+        "Mieszamy chasanem (miotełką) do pozbycia się grudek",
+        "Spieniamy OWSIANE mleko i wlewamy do hoichii (latte art)",
+        "Podajemy na okrągłej, drewnianej podkładce"
+      ]
+    },
+    {
+      "id": "kakao",
+      "name": "KAKAO",
+      "category": "gorace_napoje",
+      "stations": ["vessel", "milk", "serving"],
+      "preparation": {
+        "ingredients": [
+          { "item": "kakao", "amount": 1, "unit": "łyżeczka" },
+          { "item": "mleko", "amount": "w dużym dzbanku do dziubka" }
+        ],
+        "steps": [
+          "Mieszamy spieniaczem do mleka, później podgrzewamy"
+        ]
+      },
+      "serving": {
+        "acceptedVariants": [
+          {
+            "vesselId": "bialy_kubek_zloty_brzeg",
+            "vesselLabel": "biały kubek ze złotym brzegiem",
+            "base": "szklany talerzyk",
+            "sugar": { "total": 2 },
+            "spoon": "średnia łyżeczka"
+          },
+          {
+            "vesselId": "bialy_kubek_zloty_brzeg",
+            "vesselLabel": "biały kubek ze złotym brzegiem (wariant na podkładce)",
+            "base": "okrągła, drewniana podkładka",
+            "spoon": "długa łyżeczka do lattte"
+          }
+        ],
+        "note": "Akceptowane są oba warianty podania."
+      },
+      "manualLines": [
+        "KAKAO",
+        "1 łyżeczka kakao",
+        "mleko w dużym dzbanku do dziubka",
+        "Mieszamy spieniaczem do mleka, później podgrzewamy",
+        "Podajemy w białym kubku ze złotym brzegiem, na szklanym talerzyku + 2 cukry i średnia łyżeczka",
+        "Podajemy na okrągłej, drewnianej podkładce + długa łyżeczka do lattte"
+      ]
+    },
+    {
+      "id": "babyccino",
+      "name": "BABYCCINO",
+      "category": "gorace_napoje",
+      "stations": ["vessel", "milk", "serving"],
+      "preparation": {
+        "milk": "spienione mleko jak do cappuccino"
+      },
+      "serving": {
+        "vesselId": "kubek_z_uszkami_dzieci",
+        "vesselLabel": "kubek z uszkami dla dzieci"
+      },
+      "manualLines": [
+        "BABYCCINO",
+        "kubek z uszkami dla dzieci",
+        "spienione mleko jak do cappuccino"
+      ]
+    },
+    {
+      "id": "tea_spring_tips",
+      "name": "spring tips (zielona herbata)",
+      "category": "herbaty_speciality",
+      "stations": ["vessel", "kettle", "serving"],
+      "preparation": {
+        "teaType": "zielona",
+        "doseG": 4,
+        "waterTempC": 70,
+        "infusionsMin": [2, 2, 3],
+        "warning": "ważne, bo zielona herbata parzona za długo lub w zbyt wysokiej temperaturze będzie gorzka"
+      },
+      "locationOverrides": {
+        "lokal_a": { "vesselLabel": "przygotowane wcześniej woreczki z herbatą po 4 g" },
+        "lokal_b": { "vesselLabel": "4g herbaty do szklanego czajniczka" }
+      },
+      "manualLines": [
+        "spring tips i jasmin tips - zielone herbaty 70st (I parzenie 2 minuty, II 2 min, III 3 min)",
+        "LOKAL A: przygotowane wcześniej woreczki z herbatą po 4 g i dalej wg instrukcji",
+        "LOKAL B: 4g herbaty do szklanego czajniczka wg instrukcji"
+      ]
+    },
+    {
+      "id": "tea_jasmin_tips",
+      "name": "jasmin tips (zielona herbata)",
+      "category": "herbaty_speciality",
+      "stations": ["vessel", "kettle", "serving"],
+      "preparation": {
+        "teaType": "zielona",
+        "doseG": 4,
+        "waterTempC": 70,
+        "infusionsMin": [2, 2, 3],
+        "warning": "ważne, bo zielona herbata parzona za długo lub w zbyt wysokiej temperaturze będzie gorzka"
+      },
+      "locationOverrides": {
+        "lokal_a": { "vesselLabel": "przygotowane wcześniej woreczki z herbatą po 4 g" },
+        "lokal_b": { "vesselLabel": "4g herbaty do szklanego czajniczka" }
+      },
+      "manualLines": [
+        "spring tips i jasmin tips - zielone herbaty 70st (I parzenie 2 minuty, II 2 min, III 3 min)",
+        "LOKAL A: przygotowane wcześniej woreczki z herbatą po 4 g i dalej wg instrukcji",
+        "LOKAL B: 4g herbaty do szklanego czajniczka wg instrukcji"
+      ]
+    },
+    {
+      "id": "tea_earl_grey",
+      "name": "earl grey (czarna herbata)",
+      "category": "herbaty_speciality",
+      "stations": ["vessel", "kettle", "serving"],
+      "preparation": {
+        "teaType": "czarna",
+        "doseG": 4,
+        "waterTempC": 94,
+        "infusionsMin": [2, 2, 3]
+      },
+      "locationOverrides": {
+        "lokal_a": { "vesselLabel": "przygotowane wcześniej woreczki z herbatą po 4 g" },
+        "lokal_b": { "vesselLabel": "4g herbaty do szklanego czajniczka" }
+      },
+      "manualLines": [
+        "earl grey i golden tips - czarne herbaty 94st (I parzenie 2 minuty, II 2 min, III 3 min)",
+        "LOKAL A: przygotowane wcześniej woreczki z herbatą po 4 g i dalej wg instrukcji",
+        "LOKAL B: 4g herbaty do szklanego czajniczka wg instrukcji"
+      ]
+    },
+    {
+      "id": "tea_golden_tips",
+      "name": "golden tips (czarna herbata)",
+      "category": "herbaty_speciality",
+      "stations": ["vessel", "kettle", "serving"],
+      "preparation": {
+        "teaType": "czarna",
+        "doseG": 4,
+        "waterTempC": 94,
+        "infusionsMin": [2, 2, 3]
+      },
+      "locationOverrides": {
+        "lokal_a": { "vesselLabel": "przygotowane wcześniej woreczki z herbatą po 4 g" },
+        "lokal_b": { "vesselLabel": "4g herbaty do szklanego czajniczka" }
+      },
+      "manualLines": [
+        "earl grey i golden tips - czarne herbaty 94st (I parzenie 2 minuty, II 2 min, III 3 min)",
+        "LOKAL A: przygotowane wcześniej woreczki z herbatą po 4 g i dalej wg instrukcji",
+        "LOKAL B: 4g herbaty do szklanego czajniczka wg instrukcji"
+      ]
+    },
+    {
+      "id": "tea_oolong_golden_lily",
+      "name": "oolong golden lily",
+      "category": "herbaty_speciality",
+      "stations": ["vessel", "kettle", "serving"],
+      "preparation": {
+        "teaType": "oolong",
+        "doseG": 4,
+        "waterTempC": 94,
+        "infusionsMin": [2, 2, 3]
+      },
+      "locationOverrides": {
+        "lokal_a": { "vesselLabel": "przygotowane wcześniej woreczki z herbatą po 4 g" },
+        "lokal_b": { "vesselLabel": "4g herbaty do szklanego czajniczka" }
+      },
+      "manualLines": [
+        "oolong golden lily 94st (I parzenie 2 minuty, II 2 min, III 3 min)",
+        "LOKAL A: przygotowane wcześniej woreczki z herbatą po 4 g i dalej wg instrukcji",
+        "LOKAL B: 4g herbaty do szklanego czajniczka wg instrukcji"
+      ]
+    },
+    {
+      "id": "tea_ya_bao",
+      "name": "ya bao wild buds (białe pączki)",
+      "category": "herbaty_speciality",
+      "stations": ["vessel", "kettle", "serving", "dialogue"],
+      "preparation": {
+        "teaType": "białe pączki",
+        "doseG": 4,
+        "waterTempC": 94,
+        "steepTimeNoteMin": 3
+      },
+      "locationOverrides": {
+        "lokal_a": { "vesselLabel": "sypiemy herbatę bezpośrednio do czajnika stalowego" },
+        "lokal_b": { "vesselLabel": "4g herbaty do szklanego czajniczka" }
+      },
+      "guestDialogue": {
+        "required": true,
+        "info": "podajemy z herbatą, informując o tym, że herbata potrzebuje około 3 min na zaparzenie się"
+      },
+      "manualLines": [
+        "ya bao wild buds - białe pączki 94 st (podajemy z herbatą, informując o tym, że herbata potrzebuje około 3 min na zaparzenie się)",
+        "LOKAL A: przygotowanie, sypiemy herbatę bezpośrednio do czajnika stalowego",
+        "LOKAL B: 4g herbaty do szklanego czajniczka"
+      ]
+    },
+    {
+      "id": "tea_gryczana",
+      "name": "herbata gryczana",
+      "category": "herbaty_speciality",
+      "stations": ["vessel", "kettle", "serving", "dialogue"],
+      "preparation": {
+        "teaType": "gryczana",
+        "doseG": 6,
+        "waterTempC": 94,
+        "totalInfusions": 2
+      },
+      "locationOverrides": {
+        "lokal_a": { "vesselLabel": "przygotowane wcześniej woreczki z herbatą po 6 g" },
+        "lokal_b": { "vesselLabel": "sypiemy 6g herbaty bezpośrednio do french pressa stalowego" }
+      },
+      "guestDialogue": {
+        "required": true,
+        "info": "mówimy przy podaniu, że są łącznie 2 zalania"
+      },
+      "manualLines": [
+        "herbata gryczana",
+        "LOKAL A: przygotowane wcześniej woreczki z herbatą po 6 g, zalewamy wodą 94 stopnie (mówimy przy podaniu, że są łącznie 2 zalania)",
+        "LOKAL B: sypiemy 6g herbaty bezpośrednio do french pressa stalowego, zalewamy wodą 94 stopnie (mówimy przy podaniu, że są łącznie 2 zalania)"
+      ]
+    },
+    {
+      "id": "lemoniada_owocowa",
+      "name": "LEMONIADA OWOCOWA",
+      "category": "napoje_zimne",
+      "stations": ["vessel", "mixer", "serving"],
+      "batchPrep": {
+        "tasteCheckRequired": true,
+        "steps": [
+          "Zaparzamy 15g herbaty owocowej w 1L wrzątku przez 5 minut i studzimy",
+          "Dodajemy 40 ml soku z limonki",
+          "Dodajemy 40 ml syropu cukrowego (sweet)",
+          "Dodajemy 20 ml syropu różanego",
+          "Mieszamy i chłodzimy w lodówce"
+        ]
+      },
+      "preparation": {
+        "iceCubes": { "min": 4, "max": 5 },
+        "base": "LEMONIADA OWOCOWA"
+      },
+      "serving": {
+        "vesselId": "krysztalowa_szklanka",
+        "vesselLabel": "kryształowa szklanka",
+        "straw": "rurka",
+        "garnish": ["płatki róży"]
+      },
+      "manualLines": [
+        "LEMONIADA OWOCOWA",
+        "Zaparzamy 15g herbaty owocowej w 1L wrzątku przez 5 minut i studzimy",
+        "Dodajemy 40 ml soku z limonki, 40 ml syropu cukrowego (sweet) i 20 ml syropu różanego",
+        "Mieszamy i chłodzimy w lodówce",
+        "Podajemy w kryształowej szklance z lodem (4-5 kostek) z rurką",
+        "Dekorujemy płatkami róży"
+      ]
+    },
+    {
+      "id": "lemoniada_klasyczna",
+      "name": "LEMONIADA KLASYCZNA",
+      "category": "napoje_zimne",
+      "stations": ["vessel", "mixer", "serving"],
+      "batchPrep": {
+        "tasteCheckRequired": true,
+        "steps": [
+          "Do dzbanka dodajemy świeże liście mięty",
+          "200 ml sour (świeży sok z cytryny)",
+          "150 ml sweet (syrop cukrowy)",
+          "Uzupełniamy zimną wodą filtrowaną, przecedzamy do karafki i chłodzimy"
+        ]
+      },
+      "preparation": {
+        "iceCubes": { "min": 4, "max": 5 },
+        "base": "LEMONIADA KLASYCZNA"
+      },
+      "serving": {
+        "vesselId": "krysztalowa_szklanka",
+        "vesselLabel": "kryształowa szklanka",
+        "straw": "rurka",
+        "garnish": ["mięta"]
+      },
+      "manualLines": [
+        "LEMONIADA KLASYCZNA",
+        "Do dzbanka dodajemy świeże liście mięty",
+        "Dodajemy 200 ml sour (świeży sok z cytryny) oraz 150 ml sweet (syrop cukrowy)",
+        "Uzupełniamy zimną wodą filtrowaną, przecedzamy do karafki i chłodzimy",
+        "Podajemy w kryształowej szklance z lodem (4-5 kostek) z rurką",
+        "Dekorujemy miętą"
+      ]
+    },
+    {
+      "id": "aperol_spritz",
+      "name": "Aperol Spritz",
+      "category": "koktajle_alko",
+      "stations": ["vessel", "mixer", "serving"],
+      "preparation": {
+        "iceCubes": { "min": 4, "max": 5 },
+        "ingredients": [
+          { "item": "plaster pomarańczy na pół", "amount": 2, "unit": "szt." },
+          { "item": "aperol", "amount": 40, "unit": "ml" },
+          { "item": "prosecco", "amount": 80, "unit": "ml", "pourNote": "2 x 40ml" },
+          { "item": "woda gazowana", "amount": "uzupełniamy" }
+        ]
+      },
+      "serving": {
+        "vesselId": "kieliszek_do_wina",
+        "vesselLabel": "kieliszek do wina",
+        "base": "mała serwetka",
+        "straw": "złota rurka",
+        "garnish": ["zest z pomarańczy (przypinamy do kieliszka)"]
+      },
+      "manualLines": [
+        "Aperol Spritz",
+        "lód 4-5 kostek",
+        "2 x plaster pomarańczy na pół",
+        "40 ml aperol",
+        "2 x 40ml prosecco",
+        "uzupełniamy wodą gazowaną",
+        "do kieliszka przypinamy zest z pomarańczy, podajemy ze złotą rurką, kieliszek stawiamy na małej serwetce",
+        "Podanie: w kieliszku do wina"
+      ]
+    },
+    {
+      "id": "campari_orange",
+      "name": "Campari Orange",
+      "category": "koktajle_alko",
+      "stations": ["vessel", "mixer", "serving"],
+      "preparation": {
+        "iceCubes": { "min": 4, "max": 4 },
+        "ingredients": [
+          { "item": "campari", "amount": 40, "unit": "ml" },
+          { "item": "sok pomarańczowy", "amount": 80, "unit": "ml", "pourNote": "2 x 40 ml" },
+          { "item": "sok z 2 cząstek limonki", "note": "nie wrzucamy cząstek do środka — wyciskamy tylko sok" },
+          { "item": "woda gazowana", "amount": "uzupełniamy" }
+        ]
+      },
+      "serving": {
+        "vesselId": "szklanka_long",
+        "vesselLabel": "szklanka long (wysoka)",
+        "base": "mała serwetka",
+        "straw": "złota rurka",
+        "garnish": ["zest z pomarańczy"]
+      },
+      "manualLines": [
+        "Campari Orange",
+        "lód 4 kostki",
+        "40 ml campari",
+        "2 x 40 ml soku pomarańczowego",
+        "sok z 2 cząstek limonki (nie wrzucamy cząstek do środka — wyciskamy tylko sok)",
+        "uzupełniamy wodą gazowaną",
+        "dekorujemy zestem z pomarańczy, podajemy ze złotą rurką na małej serwetce",
+        "Podanie: szklanka long (wysoka)"
+      ]
+    },
+    {
+      "id": "tom_collins",
+      "name": "Tom Collins",
+      "category": "koktajle_alko",
+      "stations": ["vessel", "mixer", "serving"],
+      "preparation": {
+        "iceCubes": { "min": 4, "max": 5 },
+        "ingredients": [
+          { "item": "gin", "amount": 40, "unit": "ml" },
+          { "item": "sour", "amount": 20, "unit": "ml" },
+          { "item": "sweet", "amount": 15, "unit": "ml" },
+          { "item": "woda gazowana", "amount": "uzupełniamy" }
+        ]
+      },
+      "serving": {
+        "vesselId": "szklanka_long",
+        "vesselLabel": "szklanka long (wysoka)",
+        "base": "mała serwetka",
+        "straw": "złota rurka",
+        "garnish": ["zest z cytryny"]
+      },
+      "manualLines": [
+        "Tom Collins",
+        "lód 4-5 kostek",
+        "40 ml gin",
+        "20 ml sour",
+        "15 ml sweet",
+        "uzupełniamy wodą gazowaną",
+        "dekorujemy zestem z cytryny, podajemy ze złotą rurką na małej serwetce",
+        "Podanie: szklanka long (wysoka)"
+      ]
+    },
+    {
+      "id": "virgin_espresso_martini",
+      "name": "Virgin Espresso Martini",
+      "category": "koktajle_bezalko",
+      "stations": ["espresso", "shaker", "vessel", "serving"],
+      "preparation": {
+        "method": "Szejkujemy z lodem i przelewamy przez strainer (sitko barmańskie) do kieliszka",
+        "ice": "dużo lodu w kostkach",
+        "espressoShots": 1,
+        "ingredients": [
+          { "item": "baza kawowa 0%", "amount": 40, "unit": "ml" },
+          { "item": "sweet", "amount": 10, "unit": "ml" },
+          { "item": "half&half", "amount": 40, "unit": "ml" },
+          { "item": "espresso", "amount": 1, "unit": "shot" }
+        ]
+      },
+      "serving": {
+        "vesselId": "kieliszek_szeroki_nozka",
+        "vesselLabel": "kieliszek na nóżce szeroki",
+        "base": "mała serwetka",
+        "garnish": ["kakao (przez sitko)"]
+      },
+      "manualLines": [
+        "Virgin Espresso Martini",
+        "Do shakera: dużo lodu w kostkach",
+        "40 ml bazy kawowej 0%",
+        "10 ml sweet",
+        "40 ml half&half",
+        "1 shot espresso",
+        "Szejkujemy z lodem i przelewamy przez strainer (sitko barmańskie) do kieliszka",
+        "Dekorujemy kakao (przez sitko), stawiamy na małej serwetce",
+        "Podanie: kieliszek na nóżce szeroki"
+      ]
+    },
+    {
+      "id": "grapefruit_tonic",
+      "name": "Grapefruit Tonic 0%",
+      "category": "koktajle_bezalko",
+      "stations": ["vessel", "mixer", "serving"],
+      "preparation": {
+        "iceCubes": { "min": 4, "max": 5 },
+        "ingredients": [
+          { "item": "gin 0%", "amount": 20, "unit": "ml" },
+          { "item": "sour", "amount": 10, "unit": "ml" },
+          { "item": "sweet", "amount": 10, "unit": "ml" },
+          { "item": "tonik grejpfrutowy", "amount": "uzupełniamy" }
+        ]
+      },
+      "serving": {
+        "vesselId": "szklanka_long",
+        "vesselLabel": "szklanka long (wysoka)",
+        "base": "mała serwetka",
+        "straw": "złota rurka",
+        "garnish": ["zest z cytryny"]
+      },
+      "manualLines": [
+        "Grapefruit Tonic 0%",
+        "lód 4-5 kostek",
+        "20 ml gin 0%",
+        "10 ml sour",
+        "10 ml sweet",
+        "uzupełniamy tonikiem grejpfrutowym",
+        "dekorujemy zestem z cytryny, podajemy ze złotą rurką na małej serwetce",
+        "Podanie: szklanka long (wysoka)"
+      ]
+    },
+    {
+      "id": "raspberry_sour",
+      "name": "Raspberry Sour 0%",
+      "category": "koktajle_bezalko",
+      "stations": ["shaker", "vessel", "serving"],
+      "preparation": {
+        "method": "wet shake -> przecedzamy przez sito barmańskie (lód wyrzucamy do zlewu) -> 20g białka -> dry shake",
+        "iceCubes": { "approx": 8, "note": "ok 8 kostek lodu do shakera" },
+        "wetShakeIngredients": [
+          { "item": "gin 0%", "amount": 40, "unit": "ml" },
+          { "item": "puree z maliny", "amount": 60, "unit": "g" },
+          { "item": "sok z 1/2 limonki", "amount": 0.5, "unit": "limonki" },
+          { "item": "sweet", "amount": 15, "unit": "ml" }
+        ],
+        "dryShakeIngredients": [
+          { "item": "białko (odmierzone do osobnego naczynia)", "amount": 20, "unit": "g" }
+        ]
+      },
+      "serving": {
+        "vesselId": "ryflowana_szklanka_nozka",
+        "vesselLabel": "ryflowana szklanka na nóżce",
+        "base": "okrągła drewniana podkładka",
+        "garnish": ["zest z limonki"]
+      },
+      "manualLines": [
+        "Raspberry Sour 0%",
+        "Do shakera: ok 8 kostek lodu",
+        "40 ml gin 0%",
+        "60 g puree z maliny",
+        "sok z 1/2 limonki",
+        "15 ml sweet",
+        "Zamykamy shaker i szejkujemy do połączenia składników (wet shake).",
+        "Przecedzamy przez sito barmańskie do drugiej części shakera, lód wyrzucamy do zlewu.",
+        "Dodajemy 20g białka (odmierzonego do osobnego naczynia), zamykamy i szejkujemy bez lodu (dry shake).",
+        "Podanie: ryflowana szklanka na nóżce, na okrągłej drewnianej podkładce z zestem z limonki."
+      ]
+    },
+    {
+      "id": "grzaniec_winny",
+      "name": "GRZANIEC WINNY",
+      "category": "sezonowe",
+      "stations": ["vessel", "steam_wand", "serving"],
+      "preparation": {
+        "inGlassBeforePour": [
+          { "item": "plaster pomarańczy przekrojony na pół", "amount": 1 },
+          { "item": "gwiazdka anyżu", "amount": 1 },
+          { "item": "laska cynamonu", "amount": 1 }
+        ],
+        "heatedLiquid": { "item": "grzaniec winny", "amount": "1/2 dzbanka" },
+        "steamWandSide": "right",
+        "heatUntil": "bardzo gorący, najlepiej do momentu, aż zacznie bulgotać"
+      },
+      "serving": {
+        "vesselId": "niska_szeroka_krysztalowa",
+        "vesselLabel": "niska, szeroka szklanka kryształowa",
+        "base": "okrągła, drewniana podkładka",
+        "garnish": ["drugi, cały plaster pomarańczy z wbitymi goździkami"]
+      },
+      "manualLines": [
+        "GRZANIEC WINNY",
+        "Składniki: 1/2 dzbanka grzańca winnego, 1 plaster pomarańczy przekrojony na pół, 1 gwiazdka anyżu, 1 laska cynamonu, 1 plaster pomarańczy z wbitymi goździkami (do dekoracji)",
+        "1. Do niskiej, szerokiej szklanki kryształowej wkładamy: 1 plaster pomarańczy przekrojony na pół, 1 gwiazdkę anyżu, 1 laskę cynamonu.",
+        "2. W dzbanku podgrzewamy grzaniec winny (1/2 dzbanka), tak aby był bardzo gorący, najlepiej do momentu, aż zacznie bulgotać.",
+        "3. Do podgrzewania używamy prawej dyszy.",
+        "4. Wlewamy gorący grzaniec do przygotowanej szklanki.",
+        "5. Wkładamy drugi, cały plaster pomarańczy z wbitymi goździkami.",
+        "Podanie: Na okrągłej, drewnianej podkładce."
+      ]
+    },
+    {
+      "id": "orange_americano",
+      "name": "ORANGE AMERICANO",
+      "category": "sezonowe",
+      "stations": ["vessel", "espresso", "steam_wand", "serving"],
+      "preparation": {
+        "heatedOnSteamWand": [
+          { "item": "sok z pomarańczy", "amount": 10, "unit": "ml" },
+          { "item": "przyprawy korzenne mix", "amount": "1/2 łyżeczki od espresso" }
+        ],
+        "espressoShots": 2
+      },
+      "locationOverrides": {
+        "lokal_a": {
+          "vesselId": "brazowa_ornamentowa_szklanka",
+          "vesselLabel": "brązowa ornamentowa szklanka"
+        },
+        "lokal_b": {
+          "vesselId": "niska_pomaranczowa_ryflowana",
+          "vesselLabel": "niska pomarańczowa ryflowana szklanka"
+        }
+      },
+      "serving": {
+        "garnish": ["zest z pomarańczy"]
+      },
+      "manualLines": [
+        "ORANGE AMERICANO",
+        "sok z pomarańczy (10ml) + przyprawy korzenne mix (1/2 łyżeczki od espresso)",
+        "Grzejemy na dyszy.",
+        "Wlewamy do niskiej pomarańczowej ryflowanej szklanki (Lokal B) / brązowej ornamentowej szklanki (Lokal A) + dodajemy 2 espresso",
+        "Garnish: zest z pomarańczy"
+      ]
+    },
+    {
+      "id": "grzaniec_bezalkoholowy",
+      "name": "GRZANIEC BEZALKOHOLOWY",
+      "category": "sezonowe",
+      "stations": ["vessel", "steam_wand", "serving"],
+      "preparation": {
+        "inGlassBeforePour": [
+          { "item": "cząstki gruszki (1/8 = cząstka; do jednej wbijamy 5-6 goździków)", "amount": "3-4" },
+          { "item": "plasterki imbiru", "amount": 2 },
+          { "item": "anyż", "amount": 1 },
+          { "item": "laska cynamonu", "amount": 1 }
+        ],
+        "heatedLiquid": { "item": "sok jabłkowy", "amount": "1/2 dzbanka" },
+        "steamWandSide": "right",
+        "heatUntil": "bardzo gorący, najlepiej jak zacznie bulgotać"
+      },
+      "serving": {
+        "vesselId": "niska_szeroka_krysztalowa",
+        "vesselLabel": "niska, szeroka szklanka (kryształ)",
+        "base": "okrągła, drewniana podkładka"
+      },
+      "manualLines": [
+        "GRZANIEC BEZALKOHOLOWY",
+        "Składniki: 3-4 cząstki gruszki (1/8 = cząstka; do jednej wbijamy 5-6 goździków), 2 plasterki imbiru, 1 anyż, 1 laskę cynamonu, 1/2 dzbanka soku jabłkowego.",
+        "1. Do niskiej, szerokiej szklanki (kryształ) wrzucamy gruszkę, imbir, anyż i laskę cynamonu.",
+        "2. W dzbanku podgrzewamy sok jabłkowy (1/2 dzbanka), tak żeby był bardzo gorący, najlepiej jak zacznie bulgotać.",
+        "3. Do podgrzewania używamy prawej dyszy!",
+        "4. Wlewamy do szklanki.",
+        "Podanie: Na okrągłej, drewnianej podkładce."
+      ]
+    },
+    {
+      "id": "herbata_rozgrzewajaca",
+      "name": "HERBATA ROZGRZEWAJĄCA",
+      "category": "sezonowe",
+      "stations": ["vessel", "kettle", "serving"],
+      "preparation": {
+        "teaAmount": "herbata grzaniec wsypujemy do 1/3 koszyczka do herbaty",
+        "waterTempC": 100,
+        "waterFillLevel": "zalewamy wrzątkiem do 3/4 wysokości"
+      },
+      "serving": {
+        "vesselId": "duza_szklanka_z_uchem",
+        "vesselLabel": "duża szklanka z uchem na korkowej podkładce",
+        "base": "deska z 6 elementami",
+        "boardItems": [
+          "1. dużą szklankę z uchem na korkowej podkładce,",
+          "2. sitko z mieszanką herbaty - wieszamy na szklance i zalewamy wrzątkiem do 3/4 wysokości,",
+          "3. podkładkę do sitka,",
+          "4. łyżeczkę średnią,",
+          "5. trzy słoiczki: miód, konfitura malinowa, przyprawy korzenne (anyż, cynamon, goździki),",
+          "6. dwa plasterki pomarańczy przekrojone na pół, na to gałązka rozmarynu."
+        ]
+      },
+      "manualLines": [
+        "HERBATA ROZGRZEWAJĄCA",
+        "herbata grzaniec wsypujemy do 1/3 koszyczka do herbaty",
+        "Na desce ustawiamy:",
+        "1. dużą szklankę z uchem na korkowej podkładce,",
+        "2. sitko z mieszanką herbaty - wieszamy na szklance i zalewamy wrzątkiem do 3/4 wysokości,",
+        "3. podkładkę do sitka,",
+        "4. łyżeczkę średnią,",
+        "5. trzy słoiczki: syrop pomarańczowy, konfitura malinowa, mix przypraw (anyż, cynamon, 5 goździków),",
+        "6. dwa plasterki pomarańczy przekrojone na pół, na to gałązka rozmarynu."
+      ]
+    },
+    {
+      "id": "goraca_czekolada",
+      "name": "GORĄCA CZEKOLADA",
+      "category": "sezonowe",
+      "stations": ["vessel", "mixer", "serving"],
+      "preparation": {
+        "source": "czekoladziarka",
+        "volumeMl": 150
+      },
+      "serving": {
+        "vesselId": "ciemnozielona_filizanka",
+        "vesselLabel": "ciemnozielona filiżanka",
+        "spoon": "średnia łyżeczka",
+        "garnish": [
+          "bita śmietana z syfonu",
+          "kakao (przez sitko)"
+        ]
+      },
+      "manualLines": [
+        "GORĄCA CZEKOLADA",
+        "1. Do ciemnozielonej filiżanki wlewamy 150 ml gorącej czekolady z czekoladziarki.",
+        "2. Dekorujemy bitą śmietaną z syfonu i posypujemy kakao (przez sitko).",
+        "3. Podajemy ze średnią łyżeczką.",
+        "Przygotowanie czekolady: Instrukcja przygotowania czekolady na opakowaniu."
+      ]
+    }
+  ],
+  "prepsAndProcedures": [
+    {
+      "id": "prep_sweet",
+      "name": "SWEET (syrop cukrowy)",
+      "ratio": "2:1",
+      "ingredients": [
+        { "item": "cukier", "amount": 500, "unit": "g" },
+        { "item": "gorąca woda", "amount": 250, "unit": "ml" }
+      ],
+      "manualLines": [
+        "SWEET (syrop cukrowy)",
+        "Proporcje 2:1",
+        "Do blendera lub garnka wsypujemy 500g cukru",
+        "W osobnej zlewce odmierzamy 250ml gorącej wody",
+        "Dodajemy gorącą wodę do cukru i mieszamy do całkowitego rozpuszczenia (bez osadu na dnie!)"
+      ]
+    },
+    {
+      "id": "prep_sour",
+      "name": "SOUR (świeży sok z cytryny)",
+      "manualLines": [
+        "SOUR (świeży sok z cytryny)",
+        "Wyciskamy świeże cytryny w wyciskarce do cytrusów do dzbanka lub zlewki",
+        "Przelewamy wyciśnięty sok przez sito i lejek do czystej butelki"
+      ]
+    },
+    {
+      "id": "prep_half_and_half",
+      "name": "HALF&HALF (baza mleczno-śmietankowa)",
+      "ratio": "1:1",
+      "ingredients": ["śmietanka 30%", "mleko"],
+      "manualLines": [
+        "HALF&HALF — śmietanka 30% i mleko w stosunku 1:1"
+      ]
+    },
+    {
+      "id": "prep_mix_korzenny",
+      "name": "MIX KORZENNY",
+      "ingredients": ["mielone goździki", "cynamon", "anyż"],
+      "manualLines": [
+        "MIX KORZENNY",
+        "mielone goździki",
+        "cynamon",
+        "anyż"
+      ]
+    },
+    {
+      "id": "proc_syfon_smietana",
+      "name": "Procedura przygotowania bitej śmietany w syfonie",
+      "manualLines": [
+        "Uzupełnianie bitej śmietany w syfonie:",
+        "1. Spuszczamy cały gaz (naciskając tak, jakbyśmy chcieli nałożyć śmietanę).",
+        "2. Odkręcamy całą butlę.",
+        "3. Myjemy wszystko.",
+        "4. Wlewamy do środka śmietanę 30% i dodajemy łyżkę cukru pudru.",
+        "5. Zakręcamy, aplikujemy jeden nabój, później kolejny.",
+        "6. Wstrząsamy (testujemy, czy leci w zlewie)."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --cafe-bg: #FBF6EE;
+    --cafe-parchment: #F3E7D3;
+    --cafe-wood: #C68B59;
+    --cafe-outline: #3E2723;
+    --cafe-matcha: #7A9E7E;
+    --cafe-terracotta: #E06D3B;
+    --cafe-berry: #C84B5B;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #2C1B17;
+    color: #3E2723;
+    font-family: 'Nunito', sans-serif;
+    overflow: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Fredoka', sans-serif;
+  }
+}
+
+/* Cozy custom scrollbars inside panels */
+.cafe-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.cafe-scroll::-webkit-scrollbar-track {
+  background: rgba(62, 39, 35, 0.06);
+  border-radius: 9999px;
+}
+
+.cafe-scroll::-webkit-scrollbar-thumb {
+  background: rgba(198, 139, 89, 0.55);
+  border-radius: 9999px;
+}
+
+.cafe-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(62, 39, 35, 0.55);
+}
+
+/* Subtle paper receipt锯齿 edge */
+.receipt-zig-bottom {
+  background-image: linear-gradient(135deg, #fffdf9 50%, transparent 50%),
+    linear-gradient(225deg, #fffdf9 50%, transparent 50%);
+  background-position: bottom;
+  background-size: 12px 6px;
+  background-repeat: repeat-x;
+}
